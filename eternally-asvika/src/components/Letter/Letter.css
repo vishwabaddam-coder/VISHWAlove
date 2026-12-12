@@ -1,0 +1,202 @@
+/* ───────── Envelope ───────── */
+.env-stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--gutter);
+  perspective: 900px;
+}
+
+.env {
+  --w: min(82vw, 340px);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 0.66);
+  transform-style: preserve-3d;
+  animation: envIn 1400ms var(--ease) both;
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5));
+}
+.env > span {
+  position: absolute;
+  display: block;
+}
+.env__back {
+  inset: 0;
+  background: #2b1b38;
+  border: 1px solid rgba(232, 198, 167, 0.3);
+}
+
+/* The paper sits inside; when the flap opens it slides up and out. */
+.env__paper {
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  bottom: 4%;
+  background: var(--pearl);
+  padding: 14% 10% 0;
+  transition: transform 1100ms var(--ease) 650ms;
+}
+.env__paper i {
+  display: block;
+  height: 2px;
+  margin-bottom: 9%;
+  background: rgba(42, 24, 48, 0.18);
+}
+.env__paper i:nth-child(2) {
+  width: 82%;
+}
+.env__paper i:nth-child(3) {
+  width: 90%;
+}
+.env__paper i:nth-child(4) {
+  width: 46%;
+}
+
+/* The pocket: left, right and bottom folds cut from one rectangle. */
+.env__pocket {
+  inset: 0;
+  background: #3a2347;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  border: 0;
+}
+.env__pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #331f3f;
+  clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+}
+
+.env__flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56%;
+  background: #4a2c55;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 800ms var(--ease);
+  backface-visibility: visible;
+}
+
+.env__seal {
+  left: 50%;
+  top: 56%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: var(--wine);
+  box-shadow: inset 0 0 0 3px rgba(232, 198, 167, 0.35), 0 3px 8px rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--champagne);
+  transition: opacity 400ms var(--ease);
+}
+
+.env:not(.is-open):hover .env__flap,
+.env:not(.is-open):focus-visible .env__flap {
+  transform: rotateX(-8deg);
+}
+
+/* Opening: seal lets go, flap turns back, paper rises. */
+.env.is-open .env__seal {
+  opacity: 0;
+}
+.env.is-open .env__flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.env.is-open .env__paper {
+  transform: translateY(-62%);
+  z-index: 2;
+}
+.env.is-open .env__pocket {
+  z-index: 3;
+}
+
+@keyframes envIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ───────── Letter ───────── */
+.sheet {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px var(--gutter) 24px;
+  outline: none;
+  animation: fadeIn 900ms var(--ease) both;
+}
+.sheet__paper {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 34px clamp(22px, 7vw, 44px) 40px;
+  background: var(--pearl);
+  color: #2a1830;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+.sheet__flag {
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(42, 24, 48, 0.18);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #7a3a5f;
+}
+.sheet__flag code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+}
+.sheet__salutation {
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.sheet__p,
+.sheet__signoff,
+.sheet__signature {
+  opacity: 0;
+  animation: fadeUp 900ms var(--ease) forwards;
+}
+.sheet__p {
+  margin: 0 0 1.05em;
+  font-family: var(--serif);
+  font-size: clamp(19px, 5.2vw, 22px);
+  line-height: 1.62;
+  hyphens: auto;
+}
+.sheet__signoff {
+  margin: 28px 0 2px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+}
+.sheet__signature {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 34px;
+  line-height: 1.1;
+  color: #6e3156;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet__p,
+  .sheet__signoff,
+  .sheet__signature {
+    opacity: 1;
+    animation: none;
+  }
+}

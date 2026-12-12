@@ -1,0 +1,202 @@
+.garden {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* One moon, low and soft. Opacity-only entrance. */
+.garden__moon {
+  position: absolute;
+  top: 4%;
+  right: 14%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--pearl);
+  box-shadow: 0 0 36px 6px rgba(245, 234, 240, 0.22);
+  opacity: 0;
+  animation: fadeIn 2400ms var(--ease) 200ms forwards;
+}
+
+/* Low ground haze so stems sink into dark instead of ending abruptly. */
+.garden__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(to top, var(--midnight) 12%, rgba(9, 7, 19, 0) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.grose {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+}
+
+.grose__stem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 100vh;
+  margin-left: -1px;
+  background: linear-gradient(to bottom, #2c4338, #12201b);
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: grow 1400ms var(--ease) forwards;
+  animation-delay: calc(var(--bloom) - 500ms);
+}
+
+.grose__leaf {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--size) * 0.7);
+  width: calc(var(--size) * 0.34);
+  height: calc(var(--size) * 0.16);
+  background: #234034;
+  border-radius: 100% 0 100% 0;
+  transform-origin: left center;
+  transform: rotate(-24deg) scale(0);
+  animation: leaf 900ms var(--ease) forwards;
+  animation-delay: calc(var(--bloom) + 500ms);
+}
+
+.grose__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: 2;
+}
+/* The tap area is always at least 48px, even for the smallest rose. */
+.grose__btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 48px);
+  height: max(100%, 48px);
+  transform: translate(-50%, -50%);
+}
+
+.rose {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+.rose__layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.15) rotate(-30deg);
+  animation: open 2400ms var(--ease) forwards;
+}
+.rose__layer--1 {
+  animation-delay: var(--bloom);
+}
+.rose__layer--2 {
+  animation-delay: calc(var(--bloom) + 350ms);
+}
+.rose__layer--3 {
+  animation-delay: calc(var(--bloom) + 700ms);
+}
+.rose__layer--4 {
+  animation-delay: calc(var(--bloom) + 1050ms);
+}
+
+.grose__btn {
+  transition: transform 700ms var(--ease), filter 700ms var(--ease);
+}
+.grose.is-seen .grose__btn {
+  filter: brightness(1.12);
+}
+.grose.is-active .grose__btn {
+  transform: scale(1.1);
+  filter: brightness(1.28) drop-shadow(0 0 16px rgba(216, 141, 175, 0.5));
+}
+
+/* Falling petals: transform + opacity only. */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.petals span {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 13px;
+  background: var(--dusty);
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes open {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) rotate(-30deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes leaf {
+  to {
+    transform: rotate(-24deg) scale(1);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(var(--drift), 45vh, 0) rotate(160deg);
+  }
+  92% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift) * -0.4), 95vh, 0) rotate(320deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose__layer {
+    opacity: 1;
+    transform: none;
+  }
+  .grose__stem {
+    transform: scaleY(1);
+  }
+  .grose__leaf {
+    transform: rotate(-24deg) scale(1);
+  }
+  .garden__moon {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,3 @@
+Put your photographs here, e.g. photo-1.webp, photo-2.webp ...
+Then list them (with captions and dates) in src/content/personalContent.ts under `memories`.
+Until a file exists, the gallery shows a clearly labelled placeholder instead of a broken image.

@@ -1,0 +1,98 @@
+.constellation {
+  position: absolute;
+  inset: 0 var(--gutter);
+}
+
+.constellation__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.constellation__lines line {
+  stroke: var(--champagne);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.45;
+  animation: drawLine 1100ms var(--ease) forwards;
+}
+
+.cstar {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: fadeIn 900ms var(--ease) forwards;
+}
+.cstar__core {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pearl);
+  transition: transform 500ms var(--ease), background-color 500ms var(--ease);
+}
+/* A fine four-point glint, drawn with two hairlines. */
+.cstar__core::before,
+.cstar__core::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--champagne);
+  opacity: 0.7;
+  transform: translate(-50%, -50%);
+}
+.cstar__core::before {
+  width: 22px;
+  height: 1px;
+}
+.cstar__core::after {
+  width: 1px;
+  height: 22px;
+}
+
+.cstar.is-seen .cstar__core {
+  background: var(--champagne);
+}
+.cstar.is-active .cstar__core {
+  background: var(--champagne);
+  transform: scale(1.5);
+  box-shadow: 0 0 14px 2px rgba(232, 198, 167, 0.55);
+}
+/* Untouched stars breathe gently, so there is something to tap. */
+.cstar:not(.is-seen) .cstar__core {
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation__lines line {
+    stroke-dashoffset: 0;
+  }
+  .cstar {
+    opacity: 1;
+  }
+  .cstar:not(.is-seen) .cstar__core {
+    animation: none;
+  }
+}

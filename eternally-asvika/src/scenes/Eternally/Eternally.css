@@ -1,0 +1,204 @@
+.finale {
+  overflow: hidden;
+}
+
+.finale__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.finale__sky line {
+  stroke: var(--champagne);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.13;
+  animation: drawLine 2200ms var(--ease) forwards;
+}
+
+.finale__head {
+  position: relative;
+  padding-top: 52px;
+}
+.finale__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(30px, 9.2vw, 68px);
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0;
+  animation: fadeIn 2200ms var(--ease) 400ms forwards;
+}
+/* The planet from chapter 1, small, as a full stop. */
+.finale__planet {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 18px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f5eaf0, #e8c6a7 45%, #8c456d 100%);
+  opacity: 0;
+  animation: fadeIn 1800ms var(--ease) 1200ms forwards;
+}
+
+.finale__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18px var(--gutter) 0;
+  overflow-y: auto;
+  z-index: 2;
+}
+
+.finale__message {
+  margin: 0;
+  max-width: 24em;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 1800ms var(--ease) 2000ms forwards;
+}
+.finale__message p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 6.2vw, 30px);
+  line-height: 1.32;
+}
+.finale__message footer {
+  margin-top: 16px;
+  font-family: var(--hand);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--champagne);
+}
+
+.finale__days {
+  margin: 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  animation: fadeIn 1600ms var(--ease) 3200ms forwards;
+}
+.finale__days strong {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+}
+.finale__days span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+/* One rose, rooted at the bottom edge of the scene body. */
+.finale__rose {
+  position: absolute !important;
+  left: 50%;
+  bottom: 6px;
+  top: auto;
+  margin: 0 0 0 -62px;
+  z-index: -1;
+  pointer-events: none;
+}
+.finale__rose .grose__stem {
+  top: 50%;
+  height: 60vh;
+  opacity: 0.8;
+}
+.finale__rose-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.finale__foot {
+  position: relative;
+  z-index: 5;
+}
+.link--plain {
+  padding-left: 4px;
+}
+
+/* ── Surprise ── */
+.surprise {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 64px var(--gutter) 32px;
+  background: rgba(9, 7, 19, 0.99);
+  animation: fadeIn 900ms var(--ease) both;
+  overflow-y: auto;
+}
+.surprise__close {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 8px);
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--champagne);
+}
+.surprise__close svg {
+  width: 24px;
+  height: 24px;
+}
+.surprise__inner {
+  max-width: 24em;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+.surprise__title {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(32px, 9vw, 46px);
+  line-height: 1.1;
+  animation: fadeUp 1200ms var(--ease) 500ms both;
+}
+.surprise__text {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(21px, 5.8vw, 26px);
+  line-height: 1.4;
+  color: var(--pearl-dim);
+  animation: fadeUp 1400ms var(--ease) 1300ms both;
+}
+.tag--lead {
+  margin: 0;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale__sky line {
+    stroke-dashoffset: 0;
+  }
+  .finale__title,
+  .finale__planet,
+  .finale__message,
+  .finale__days {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

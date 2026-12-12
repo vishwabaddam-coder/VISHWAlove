@@ -1,0 +1,231 @@
+/* ───────── Gallery column ───────── */
+.mem {
+  height: 100%;
+  margin: 0;
+  padding: 24px var(--gutter) 48px;
+  list-style: none;
+  overflow-y: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+  -webkit-overflow-scrolling: touch;
+}
+.mem__item {
+  margin-bottom: 44px;
+  display: flex;
+}
+.mem__item--a {
+  justify-content: flex-start;
+}
+.mem__item--b {
+  justify-content: flex-end;
+}
+
+.mem__fig {
+  --fw: 78%;
+  width: var(--fw);
+  margin: 0;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease);
+}
+.mem__fig.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.mem__open {
+  display: block;
+  width: 100%;
+  background: var(--cosmic);
+  box-shadow: 0 0 0 1px rgba(232, 198, 167, 0.2);
+  overflow: hidden;
+}
+/* Fixed ratios keep the layout still while images load. */
+.mem__open--portrait {
+  aspect-ratio: 4 / 5;
+}
+.mem__open--landscape {
+  aspect-ratio: 3 / 2;
+  --fw: 100%;
+}
+.mem__open--square {
+  aspect-ratio: 1;
+}
+.mem__item:has(.mem__open--landscape) .mem__fig {
+  --fw: 100%;
+}
+
+.mem figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+.mem__date {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+.mem__caption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--pearl-dim);
+}
+
+/* ───────── Photo states ───────── */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.photo.is-loaded {
+  opacity: 1;
+}
+.photo--full {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.photo--missing {
+  opacity: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(232, 198, 167, 0.05) 0 8px,
+    transparent 8px 16px
+  );
+  color: var(--pearl-dim);
+  font-size: 12px;
+}
+.photo--missing .photo__missing-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--pearl);
+}
+.photo--missing code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--champagne);
+  word-break: break-all;
+}
+.photo--full.photo--missing {
+  width: min(86vw, 520px);
+  aspect-ratio: 4 / 5;
+  max-height: 100%;
+}
+
+/* ───────── Lightbox ───────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 12px)
+    max(env(safe-area-inset-bottom), 12px) max(env(safe-area-inset-left), 12px);
+  background: rgba(9, 7, 19, 0.992);
+  animation: fadeIn 500ms var(--ease) both;
+}
+.lightbox__close {
+  align-self: flex-end;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--champagne);
+}
+.lightbox__close svg {
+  width: 24px;
+  height: 24px;
+}
+.lightbox__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  user-select: none;
+}
+.lightbox__photo {
+  max-width: 100%;
+  max-height: 100%;
+  display: grid;
+  place-items: center;
+  animation: fadeIn 600ms var(--ease) both;
+}
+.lightbox__caption {
+  flex: none;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 12px 4px;
+  text-align: center;
+  animation: fadeUp 700ms var(--ease) both;
+}
+.lightbox__date {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+.lightbox__text {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 5.4vw, 24px);
+  line-height: 1.3;
+}
+.lightbox__nav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--pearl-dim);
+}
+.lightbox__nav button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--champagne);
+}
+.lightbox__nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 720px) {
+  .mem__fig {
+    --fw: 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mem__fig {
+    opacity: 1;
+    transform: none;
+  }
+}

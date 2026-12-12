@@ -1,0 +1,110 @@
+.beginning {
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.beginning__stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.planet {
+  width: clamp(150px, 46vw, 220px);
+  height: auto;
+  overflow: visible;
+  margin-bottom: clamp(18px, 4vh, 40px);
+  opacity: 0;
+  transform: scale(0.86);
+  animation: planetIn 2600ms var(--ease) 300ms forwards;
+  filter: drop-shadow(0 0 28px rgba(216, 141, 175, 0.28));
+}
+.planet__ring {
+  stroke: var(--champagne);
+  stroke-width: 1.4;
+  opacity: 0.38;
+}
+.planet__ring--front {
+  opacity: 0.8;
+}
+
+.beginning__eyebrow {
+  opacity: 0;
+  animation: fadeIn 1400ms var(--ease) 1500ms forwards;
+}
+
+.beginning__name {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding-left: 0.24em; /* balances the trailing letter-spacing so the word is optically centred */
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(42px, 13vw, 78px);
+  letter-spacing: 0.24em;
+  line-height: 1;
+}
+.beginning__name span {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: letterIn 1300ms var(--ease) forwards;
+}
+
+.beginning__line {
+  max-width: 21em;
+  margin: clamp(20px, 4vh, 34px) 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(19px, 5.2vw, 24px);
+  line-height: 1.35;
+  color: var(--pearl-dim);
+  opacity: 0;
+  animation: fadeIn 1800ms var(--ease) 3800ms forwards;
+}
+
+.beginning__cta {
+  flex: none;
+  padding-bottom: 28px;
+  opacity: 0;
+  animation: fadeIn 1400ms var(--ease) 4700ms forwards;
+}
+
+.beginning__hint {
+  margin: 0 0 14px;
+  color: var(--pearl-dim);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes planetIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes letterIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reduced motion: everything is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .planet,
+  .beginning__eyebrow,
+  .beginning__name span,
+  .beginning__line,
+  .beginning__cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
