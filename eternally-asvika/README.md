@@ -155,11 +155,11 @@ The build output is a plain static folder (`dist/`). Any of these is free for a 
 
 ### Option C: GitHub Pages
 
-A ready workflow is included at `.github/workflows/deploy.yml`.
+A repository-root workflow at `.github/workflows/deploy.yml` builds the app from `eternally-asvika/` and publishes its `dist/` output.
 
-1. Push to GitHub on the `main` branch.
-2. Repo → **Settings** → **Pages** → **Source: GitHub Actions**.
-3. Every push to `main` builds and publishes. Note: on the free plan GitHub Pages needs a **public** repository, which would expose your letter text. Prefer Cloudflare Pages or Netlify if the repo should stay private.
+1. In the repository, open **Settings** → **Pages** → set the source to **GitHub Actions**.
+2. Push to `main` or run the **Deploy to GitHub Pages** workflow manually from the **Actions** tab.
+3. Every successful run publishes the site. The repository and site are public, so the photos, audio, and personal text are visible to anyone with the URL.
 
 All asset paths are relative (`base: "./"`), so the site works at the root of a domain or inside a sub-folder.
 
